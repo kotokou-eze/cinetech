@@ -1,0 +1,25 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ movie.title }} - Cinetech{% endblock %}
+
+{% block body %}
+<div class="container my-4">
+    <a href="{{ path('app_movie_index') }}" class="btn btn-secondary mb-3">← Retour au catalogue</a>
+    <a href="{{ path('app_movie_edit', {id: movie.id}) }}" class="btn btn-warning mb-3">Modifier ce film</a>
+
+    <div class="card shadow">
+        <div class="card-body">
+            <h1 class="card-title">{{ movie.title }}</h1>
+            <h4 class="text-muted mb-3">Catégorie : {{ movie.category ? movie.category.name : 'Aucune' }}</h4>
+            
+            <p class="lead"><strong>Synopsis :</strong><br>{{ movie.synopsis }}</p>
+            
+            <ul class="list-group list-group-flush mb-3">
+                <li class="list-group-item"><strong>Durée :</strong> {{ movie.duration }} minutes</li>
+                <li class="list-group-item"><strong>Date de sortie :</strong> {{ movie.releaseDate ? movie.releaseDate|date('d/m/Y') : 'N/C' }}</li>
+                <li class="list-group-item"><strong>Note presse :</strong> {{ movie.rating }}/5</li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,40 +1,25 @@
-<?php
-
-namespace App\Controller;
-
-use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Component\HttpFoundation\JsonResponse;
+use App\Form\MovieType;
+use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Routing\Attribute\Route;
 
-class MovieController extends AbstractController
+// ... dans ta classe MovieController :
+
+#[Route('/catalogue/{id}/modifier', name: 'app_movie_edit', requirements: ['id' => '\d+'], methods: ['GET', 'POST'])]
+public function edit(Movie $movie, Request $request, EntityManagerInterface $em): Response
 {
-    #[Route('/catalogue', name: 'app_movie_index', methods: ['GET'])]
-    public function index(Request $request): Response
-    {
-        $search = $request->query->get('search');
+    $form = $this->createForm(MovieType::class, $movie);
+    $form->handleRequest($request);
 
-        return $this->render('movie/index.html.twig', [
-            'search' => $search,
-        ]);
+    if ($form->isSubmitted() && $form->isValid()) {
+        $em->flush(); // Pas besoin de persist() car l'entité vient de la BDD[cite: 11, 12]
+
+        $this->addFlash('success', 'Les modifications ont bien été enregistrées.');[cite: 13]
+
+        return $this->redirectToRoute('app_movie_show', ['id' => $movie->getId()], Response::HTTP_SEE_OTHER);
     }
 
-    #[Route('/catalogue/{id}', name: 'app_movie_show', requirements: ['id' => '\d+'], methods: ['GET'])]
-    public function show(int $id): Response
-    {
-        return new Response("Affichage du film n°" . $id);
-    }
-
-    #[Route('/api/catalogue', name: 'api_movie_list', methods: ['GET'])]
-    public function apiList(): JsonResponse
-    {
-        $movies = [
-            ['id' => 1, 'title' => 'Film 1'],
-            ['id' => 2, 'title' => 'Film 2'],
-            ['id' => 3, 'title' => 'Film 3'],
-        ];
-
-        return $this->json($movies);
-    }
+    return $this->render('movie/edit.html.twig', [
+        'form' => $form,
+        'movie' => $movie,
+    ]);
 }

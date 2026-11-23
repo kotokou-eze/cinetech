@@ -1,0 +1,22 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier {{ movie.title }} - CinéTech{% endblock %}
+
+{% block body %}
+<div class="container my-4" style="max-width: 600px;">
+    <h1 class="mb-4">✏️ Modifier le film : {{ movie.title }}</h1>
+
+    {{ form_start(form, {'attr': {'novalidate': 'novalidate'}}) }}
+        {{ form_row(form.title, {'attr': {'class': 'form-control mb-3'}}) }}
+        {{ form_row(form.synopsis, {'attr': {'class': 'form-control mb-3'}}) }}
+        {{ form_row(form.duration, {'attr': {'class': 'form-control mb-3'}}) }}
+        {{ form_row(form.releaseDate, {'attr': {'class': 'form-control mb-3'}}) }}
+        {{ form_row(form.rating, {'attr': {'class': 'form-control mb-3'}}) }}
+        {{ form_row(form.poster, {'attr': {'class': 'form-control mb-3'}}) }}
+        {{ form_row(form.category, {'attr': {'class': 'form-select mb-3'}}) }}
+
+        <button type="submit" class="btn btn-success">Mettre à jour</button>
+        <a href="{{ path('app_movie_show', {id: movie.id}) }}" class="btn btn-secondary">Retour</a>
+    {{ form_end(form) }}
+</div>
+{% endblock %}

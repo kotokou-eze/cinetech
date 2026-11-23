@@ -1,0 +1,343 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil | CinéTech{% endblock %}
+
+{% block body %}
+
+<style>
+    .home-page {
+        background: #f5f6fb;
+        min-height: 100vh;
+        padding-bottom: 50px;
+    }
+
+    /* Bannière principale */
+    .hero-section {
+        background: linear-gradient(120deg, #172554, #3730a3, #5145a8);
+        color: white;
+        padding: 65px 45px;
+        border-radius: 16px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero-section h1 {
+        font-size: 42px;
+        font-weight: 800;
+        line-height: 1.2;
+        margin: 15px 0;
+    }
+
+    .hero-section p {
+        color: #dbeafe;
+        font-size: 16px;
+        line-height: 1.8;
+        max-width: 550px;
+    }
+
+    .hero-icon {
+        font-size: 130px;
+        color: rgba(255, 255, 255, .15);
+    }
+
+    .hero-label {
+        background: rgba(255, 255, 255, .15);
+        padding: 8px 15px;
+        border-radius: 30px;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .btn-catalogue {
+        background: white;
+        color: #3730a3;
+        padding: 12px 23px;
+        border-radius: 8px;
+        font-weight: 700;
+        text-decoration: none;
+        display: inline-block;
+        transition: .2s;
+    }
+
+    .btn-catalogue:hover {
+        background: #e0e7ff;
+        color: #172554;
+        transform: translateY(-2px);
+    }
+
+    .btn-secondary-home {
+        color: white;
+        border: 1px solid rgba(255,255,255,.5);
+        padding: 12px 23px;
+        border-radius: 8px;
+        text-decoration: none;
+        display: inline-block;
+        font-weight: 600;
+        transition: .2s;
+    }
+
+    .btn-secondary-home:hover {
+        background: rgba(255,255,255,.12);
+        color: white;
+    }
+
+    /* Section de présentation */
+    .section-title {
+        color: #172554;
+        font-weight: 750;
+    }
+
+    .intro-text {
+        color: #64748b;
+        line-height: 1.8;
+        max-width: 700px;
+    }
+
+    /* Cartes des fonctionnalités */
+    .feature-card {
+        background: white;
+        border: 1px solid #edf0f6;
+        border-radius: 12px;
+        padding: 25px;
+        height: 100%;
+        transition: .25s;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 22px rgba(23, 37, 84, .09);
+    }
+
+    .feature-icon {
+        width: 48px;
+        height: 48px;
+        background: #eef2ff;
+        color: #4f46e5;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 23px;
+        margin-bottom: 18px;
+    }
+
+    .feature-card h3 {
+        font-size: 17px;
+        font-weight: 700;
+        color: #172554;
+    }
+
+    .feature-card p {
+        font-size: 14px;
+        color: #64748b;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+
+    /* Bannière finale */
+    .bottom-banner {
+        background: #eef2ff;
+        border: 1px solid #e0e7ff;
+        padding: 30px;
+        border-radius: 13px;
+    }
+
+    .bottom-banner h2 {
+        color: #172554;
+        font-weight: 750;
+    }
+
+    .bottom-banner p {
+        color: #64748b;
+    }
+
+    .btn-explore {
+        background: #4f46e5;
+        color: white;
+        border-radius: 8px;
+        padding: 11px 22px;
+        text-decoration: none;
+        font-weight: 600;
+        display: inline-block;
+    }
+
+    .btn-explore:hover {
+        background: #3730a3;
+        color: white;
+    }
+
+    @media (max-width: 768px) {
+        .hero-section {
+            padding: 40px 25px;
+        }
+
+        .hero-section h1 {
+            font-size: 31px;
+        }
+
+        .hero-icon {
+            font-size: 75px;
+        }
+    }
+</style>
+
+<div class="home-page">
+    <div class="container py-4">
+
+        {# Bannière d'accueil #}
+        <section class="hero-section mb-5">
+            <div class="row align-items-center">
+
+                <div class="col-lg-8">
+                    <span class="hero-label">
+                        <i class="bi bi-camera-reels me-2"></i>
+                        BIENVENUE SUR CINÉTECH
+                    </span>
+
+                    <h1>
+                        Découvrez un univers de films et de culture.
+                    </h1>
+
+                    <p>
+                        Explorez notre catalogue, découvrez de nouvelles œuvres
+                        et retrouvez facilement les informations sur vos films préférés.
+                        Votre prochaine découverte commence ici !
+                    </p>
+
+                    <div class="d-flex flex-wrap gap-3 mt-4">
+                        <a href="{{ path('app_movie_index') }}"
+                           class="btn-catalogue">
+                            <i class="bi bi-collection-play me-2"></i>
+                            Découvrir le catalogue
+                        </a>
+
+                        <a href="{{ path('app_movie_index') }}"
+                           class="btn-secondary-home">
+                            Explorer les films
+                            <i class="bi bi-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 text-center mt-4 mt-lg-0">
+                    <i class="bi bi-film hero-icon"></i>
+                </div>
+
+            </div>
+        </section>
+
+
+        {# Présentation #}
+        <section class="mb-5">
+            <div class="text-center mb-4">
+                <span class="text-primary fw-bold small text-uppercase">
+                    À propos de nous
+                </span>
+
+                <h2 class="section-title mt-2">
+                    Bienvenue dans l'univers CinéTech
+                </h2>
+
+                <p class="intro-text mx-auto mt-3">
+                    CinéTech est une plateforme dédiée à la découverte et
+                    à la consultation de films. Notre objectif est de vous
+                    proposer un espace simple et agréable pour explorer
+                    différentes œuvres cinématographiques.
+                </p>
+            </div>
+        </section>
+
+
+        {# Fonctionnalités #}
+        <section class="mb-5">
+            <div class="mb-4">
+                <h2 class="section-title h4">
+                    <i class="bi bi-stars text-primary me-2"></i>
+                    Pourquoi choisir CinéTech ?
+                </h2>
+
+                <p class="text-muted small">
+                    Tout ce dont vous avez besoin pour découvrir vos films.
+                </p>
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="bi bi-collection-play"></i>
+                        </div>
+
+                        <h3>Un catalogue varié</h3>
+
+                        <p>
+                            Parcourez une sélection de films de différentes
+                            catégories et découvrez de nouvelles histoires.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="bi bi-search"></i>
+                        </div>
+
+                        <h3>Recherche simplifiée</h3>
+
+                        <p>
+                            Retrouvez rapidement un film grâce à notre
+                            fonctionnalité de recherche par titre.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="bi bi-star"></i>
+                        </div>
+
+                        <h3>Notes et découvertes</h3>
+
+                        <p>
+                            Consultez les notes et identifiez facilement
+                            les films les mieux appréciés.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        {# Appel à l'action #}
+        <section class="bottom-banner">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h2 class="h4">
+                        Prêt à découvrir votre prochain film ?
+                    </h2>
+
+                    <p class="mb-0 mt-2">
+                        Explorez dès maintenant notre catalogue et trouvez
+                        votre prochain coup de cœur.
+                    </p>
+                </div>
+
+                <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                    <a href="{{ path('app_movie_index') }}"
+                       class="btn-explore">
+                        Explorer le catalogue
+                        <i class="bi bi-arrow-right ms-2"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </div>
+</div>
+
+{% endblock %}

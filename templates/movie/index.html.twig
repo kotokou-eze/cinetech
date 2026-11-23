@@ -1,0 +1,31 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des Films - Cinetech{% endblock %}
+
+{% block body %}
+<div class="container my-4">
+    <h1 class="mb-4">🎬 Nos Films Cinetech</h1>
+
+    <div class="row">
+        {% for movie in movies %}
+            <div class="col-md-4 mb-3">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ movie.title }}</h5>
+                        <h6 class="card-subtitle mb-2 text-muted">
+                            Catégorie : {{ movie.category ? movie.category.name : 'Aucune' }}
+                        </h6>
+                        <p class="card-text">{{ movie.synopsis }}</p>
+                        <p class="card-text">
+                            <strong>Durée :</strong> {{ movie.duration }} min<br>
+                            <strong>Note :</strong> {{ movie.rating }}/5
+                        </p>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <p>Aucun film trouvé.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
