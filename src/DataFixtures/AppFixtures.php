@@ -3,47 +3,37 @@
 namespace App\DataFixtures;
 
 use App\Entity\Category;
-use App\Entity\Movie;
+use App\Entity\User;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
+use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
 class AppFixtures extends Fixture
 {
+    public function __construct(
+        private UserPasswordHasherInterface $hasher
+    ) {}
+
     public function load(ObjectManager $manager): void
     {
-        // 1. Création des catégories
-        $action = new Category();
-        $action->setName('Action');
-        $manager->persist($action);
+        $admin = new User();
+        $admin->setEmail('admin@cinetech.fr')
+            ->setRoles(['ROLE_ADMIN'])
+            ->setPassword($this->hasher->hashPassword($admin, 'Admin123!'));
+        $manager->persist($admin);
 
-        $sciFi = new Category();
-        $sciFi->setName('Science-Fiction');
-        $manager->persist($sciFi);
+        $user = new User();
+        $user->setEmail('user@cinetech.fr')
+            ->setRoles(['ROLE_USER'])
+            ->setPassword($this->hasher->hashPassword($user, 'User123!'));
+        $manager->persist($user);
 
-        $drama = new Category();
-        $drama->setName('Drame');
-        $manager->persist($drama);
+        foreach (['Action', 'Comédie', 'Drame', 'Science-Fiction'] as $categoryName) {
+            $category = new Category();
+            $category->setName($categoryName);
+            $manager->persist($category);
+        }
 
-        // 2. Création des films et association avec les catégories
-        $movie1 = new Movie();
-        $movie1->setTitle('Inception');
-        $movie1->setSynopsis('Un voleur qui s\'immisce dans les rêves pour y subtiliser des secrets.');
-        $movie1->setDuration(148);
-        $movie1->setReleaseDate(new \DateTime('2010-07-21'));
-        $movie1->setRating(4.8);
-        $movie1->setCategory($sciFi); // Association avec la catégorie Sci-Fi
-        $manager->persist($movie1);
-
-        $movie2 = new Movie();
-        $movie2->setTitle('Mad Max: Fury Road');
-        $movie2->setSynopsis('Course-poursuite effrénée dans un monde post-apocalyptique.');
-        $movie2->setDuration(120);
-        $movie2->setReleaseDate(new \DateTime('2015-05-14'));
-        $movie2->setRating(4.6);
-        $movie2->setCategory($action); // Association avec la catégorie Action
-        $manager->persist($movie2);
-
-        // 3. Enregistrement effectif en base de données
         $manager->flush();
     }
 }

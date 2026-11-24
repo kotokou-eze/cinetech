@@ -1,0 +1,59 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Inscription — CinéTech{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-6 col-lg-5">
+            <div class="text-center mb-4">
+                <h1 class="h2 fw-extrabold mb-1 text-white">Inscription</h1>
+                <p class="small mb-0" style="color: #94a3b8;">Créez votre compte CinéTech gratuitement</p>
+            </div>
+
+            <div class="ct-card rounded-4 p-4 p-md-5">
+                {{ form_start(registrationForm, {'attr': {'novalidate': 'novalidate'}}) }}
+
+                    {% if form_errors(registrationForm) %}
+                        <div class="alert alert-danger rounded-3 small">
+                            {{ form_errors(registrationForm) }}
+                        </div>
+                    {% endif %}
+
+                    <div class="mb-3">
+                        {{ form_label(registrationForm.email, 'Adresse email', {'label_attr': {'class': 'form-label fw-semibold text-light'}}) }}
+                        {{ form_widget(registrationForm.email, {'attr': {'class': 'form-control form-control-lg', 'placeholder': 'nom@exemple.fr'}}) }}
+                        <div class="text-danger small mt-1">{{ form_errors(registrationForm.email) }}</div>
+                    </div>
+
+                    {% if registrationForm.plainPassword is defined %}
+                        <div class="mb-3">
+                            {{ form_label(registrationForm.plainPassword, 'Mot de passe', {'label_attr': {'class': 'form-label fw-semibold text-light'}}) }}
+                            {{ form_widget(registrationForm.plainPassword, {'attr': {'class': 'form-control form-control-lg', 'placeholder': '••••••••'}}) }}
+                            <div class="text-danger small mt-1">{{ form_errors(registrationForm.plainPassword) }}</div>
+                        </div>
+                    {% endif %}
+
+                    {% if registrationForm.agreeTerms is defined %}
+                        <div class="form-check mb-4">
+                            {{ form_widget(registrationForm.agreeTerms, {'attr': {'class': 'form-check-input'}}) }}
+                            {{ form_label(registrationForm.agreeTerms, 'Accepter les conditions d’utilisation', {'label_attr': {'class': 'form-check-label small', 'style': 'color: #94a3b8;'}}) }}
+                            <div class="text-danger small mt-1">{{ form_errors(registrationForm.agreeTerms) }}</div>
+                        </div>
+                    {% endif %}
+
+                    <button type="submit" class="btn ct-btn-accent btn-lg w-100 py-3 rounded-3">
+                        Créer mon compte
+                    </button>
+
+                {{ form_end(registrationForm) }}
+            </div>
+
+            <p class="text-center small mt-3 mb-0" style="color: #94a3b8;">
+                Déjà inscrit ?
+                <a href="{{ path('app_login') }}" class="fw-semibold text-decoration-none" style="color: #fbbf24;">Se connecter</a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

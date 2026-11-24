@@ -1,35 +1,87 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Liste des Films - Cinetech{% endblock %}
+{% block title %}Catalogue — CinéTech{% endblock %}
 
 {% block body %}
-<div class="container my-4">
-    <h1 class="mb-4">🎬 Nos Films Cinetech</h1>
+<div class="container py-5">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4 pb-3" style="border-bottom: 1px solid rgba(255,255,255,0.08);">
+        <div>
+            <span class="badge ct-badge-cat rounded-pill px-3 py-1 mb-2">Collection complète</span>
+            <h1 class="h2 fw-extrabold mb-1 text-white">Catalogue des films</h1>
+            <p class="small mb-0" style="color: #94a3b8;">
+                {{ movies|length }} {{ movies|length > 1 ? 'films disponibles' : 'film disponible' }} dans votre cinémathèque
+            </p>
+        </div>
 
-    <div class="row">
-        {% for movie in movies %}
-            <div class="col-md-4 mb-3">
-                <div class="card h-100">
-                    <div class="card-body">
-                        <h5 class="card-title">
-                            <a href="{{ path('app_movie_show', {id: movie.id}) }}" class="text-decoration-none">
-                                {{ movie.title }}
+        <a href="{{ path('app_movie_new') }}" class="btn ct-btn-accent px-4 py-2 rounded-3">
+            + Ajouter un film
+        </a>
+    </div>
+
+    {% if movies is empty %}
+        <div class="ct-card rounded-4 text-center p-5">
+            <h2 class="h5 fw-bold text-white mb-2">Votre catalogue est vide</h2>
+            <p class="mb-4" style="color: #94a3b8;">Commencez dès maintenant en ajoutant votre premier film.</p>
+            <a href="{{ path('app_movie_new') }}" class="btn ct-btn-accent px-4 py-2 rounded-3">
+                + Ajouter un film
+            </a>
+        </div>
+    {% else %}
+        <div class="row g-4">
+            {% for movie in movies %}
+                <div class="col-12 col-sm-6 col-lg-4">
+                    <div class="card ct-card h-100 rounded-4 overflow-hidden">
+                        {% if movie.poster %}
+                            <img
+                                src="{{ movie.poster }}"
+                                alt="Affiche de {{ movie.title }}"
+                                style="height: 220px; object-fit: cover; width: 100%;"
+                            >
+                        {% else %}
+                            <div
+                                class="d-flex flex-column align-items-center justify-content-center p-3 text-center"
+                                style="height: 220px; background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);"
+                            >
+                                <span class="fs-2 mb-1">🎬</span>
+                                <span class="fw-bold" style="color: #e2e8f0;">{{ movie.title }}</span>
+                            </div>
+                        {% endif %}
+
+                        <div class="card-body p-4 d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                                <h2 class="h5 fw-bold mb-0">
+                                    <a href="{{ path('app_movie_show', { id: movie.id }) }}" class="text-decoration-none text-white">
+                                        {{ movie.title }}
+                                    </a>
+                                </h2>
+                                {% if movie.category %}
+                                    <span class="badge ct-badge-cat rounded-pill px-3 py-1">
+                                        {{ movie.category.name }}
+                                    </span>
+                                {% endif %}
+                            </div>
+
+                            <p class="small mb-4" style="color: #94a3b8;">
+                                {{ movie.synopsis ? (movie.synopsis|length > 105 ? movie.synopsis|slice(0, 105) ~ '…' : movie.synopsis) : 'Aucun synopsis disponible.' }}
+                            </p>
+
+                            <div class="mt-auto pt-3 d-flex justify-content-between align-items-center small" style="border-top: 1px solid rgba(255,255,255,0.08); color: #cbd5e1;">
+                                <span>⏱ {{ movie.duration }} min</span>
+                                <span class="fw-bold" style="color: #fbbf24;">
+                                    ⭐ {{ movie.rating is not null ? movie.rating ~ '/5' : 'N/A' }}
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="px-4 pb-4 pt-0">
+                            <a href="{{ path('app_movie_show', { id: movie.id }) }}" class="btn btn-sm w-100 py-2 rounded-3 fw-semibold" style="background: rgba(255,255,255,0.06); color: #f8fafc; border: 1px solid rgba(255,255,255,0.1);">
+                                Voir les détails
                             </a>
-                        </h5>
-                        <h6 class="card-subtitle mb-2 text-muted">
-                            Catégorie : {{ movie.category ? movie.category.name : 'Aucune' }}
-                        </h6>
-                        <p class="card-text">{{ movie.synopsis }}</p>
-                        <p class="card-text">
-                            <strong>Durée :</strong> {{ movie.duration }} min<br>
-                            <strong>Note :</strong> {{ movie.rating }}/5
-                        </p>
+                        </div>
                     </div>
                 </div>
-            </div>
-        {% else %}
-            <p>Aucun film trouvé.</p>
-        {% endfor %}
-    </div>
+            {% endfor %}
+        </div>
+    {% endif %}
 </div>
 {% endblock %}

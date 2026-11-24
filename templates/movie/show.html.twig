@@ -1,30 +1,62 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}{{ movie.title }} - Cinetech{% endblock %}
+{% block title %}{{ movie.title }} — CinéTech{% endblock %}
 
 {% block body %}
-<div class="container my-4">
-    <a href="{{ path('app_movie_index') }}" class="btn btn-secondary mb-3">← Retour au catalogue</a>
-    <a href="{{ path('app_movie_edit', {id: movie.id}) }}" class="btn btn-warning mb-3">Modifier ce film</a>
-
-    <div class="card shadow">
-        <div class="card-body">
-            <h1 class="card-title">{{ movie.title }}</h1>
-            <h4 class="text-muted mb-3">Catégorie : {{ movie.category ? movie.category.name : 'Aucune' }}</h4>
-            
-            <p class="lead"><strong>Synopsis :</strong><br>{{ movie.synopsis }}</p>
-            
-            <ul class="list-group list-group-flush mb-3">
-                <li class="list-group-item"><strong>Durée :</strong> {{ movie.duration }} minutes</li>
-                <li class="list-group-item"><strong>Date de sortie :</strong> {{ movie.releaseDate ? movie.releaseDate|date('d/m/Y') : 'N/C' }}</li>
-                <li class="list-group-item"><strong>Note presse :</strong> {{ movie.rating }}/5</li>
-            </ul>
-        </div>
-        <form method="post" action="{{ path('app_movie_delete', {id: movie.id}) }}" onsubmit="return confirm('Supprimer définitivement ce film ?');" class="d-inline">
-    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ movie.id) }}">
-    <button type="submit" class="btn btn-danger mb-3">Supprimer ce film</button>
-</form>
+<div class="container py-5">
+    <div class="mb-4">
+        <a href="{{ path('app_movie_index') }}" class="btn btn-outline-light btn-sm rounded-2">
+            &larr; Retour au catalogue
+        </a>
     </div>
-   
+
+    <div class="ct-card rounded-4 overflow-hidden">
+        <div class="row g-0">
+            <div class="col-12 col-md-4 d-flex align-items-center justify-content-center" style="min-height: 340px; background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);">
+                {% if movie.poster %}
+                    <img
+                        src="{{ movie.poster }}"
+                        alt="Affiche de {{ movie.title }}"
+                        class="w-100 h-100"
+                        style="object-fit: cover; max-height: 480px;"
+                    >
+                {% else %}
+                    <span class="fs-2 fw-bold" style="color: #cbd5e1;">🎬 CinéTech</span>
+                {% endif %}
+            </div>
+
+            <div class="col-12 col-md-8">
+                <div class="p-4 p-md-5 d-flex flex-column h-100">
+                    <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+                        <h1 class="h2 fw-extrabold mb-0 text-white">{{ movie.title }}</h1>
+                        {% if movie.category %}
+                            <span class="badge ct-badge-cat rounded-pill px-3 py-2">
+                                {{ movie.category.name }}
+                            </span>
+                        {% endif %}
+                    </div>
+
+                    <div class="d-flex flex-wrap gap-3 small mb-4 pb-3" style="border-bottom: 1px solid rgba(255,255,255,0.08); color: #94a3b8;">
+                        <span>⏱ Durée : <strong class="text-white">{{ movie.duration }} min</strong></span>
+                        {% if movie.releaseDate %}
+                            <span>📅 Sortie : <strong class="text-white">{{ movie.releaseDate|date('d/m/Y') }}</strong></span>
+                        {% endif %}
+                        <span>⭐ Note : <strong style="color: #fbbf24;">{{ movie.rating is not null ? movie.rating ~ ' / 5' : 'Non noté' }}</strong></span>
+                    </div>
+
+                    <h2 class="h6 text-uppercase fw-bold mb-2" style="color: #fbbf24; letter-spacing: 0.05em;">Synopsis</h2>
+                    <p class="mb-4" style="color: #cbd5e1;">
+                        {{ movie.synopsis ?: 'Aucun synopsis renseigné pour ce film.' }}
+                    </p>
+
+                    <div class="mt-auto d-flex flex-wrap gap-2 pt-3" style="border-top: 1px solid rgba(255,255,255,0.08);">
+                        <a href="{{ path('app_movie_edit', { id: movie.id }) }}" class="btn btn-outline-warning px-4 rounded-3 fw-semibold">
+                            Modifier le film
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
 {% endblock %}

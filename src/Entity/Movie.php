@@ -5,7 +5,7 @@ namespace App\Entity;
 use App\Repository\MovieRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
-use Symfony\Component\Validator\Constraints as Assert; //[cite: 11]
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: MovieRepository::class)]
 class Movie
@@ -18,11 +18,11 @@ class Movie
     #[ORM\Column(length: 255)]
     #[Assert\NotBlank(message: 'Le titre du film est obligatoire.')]
     #[Assert\Length(
-        min: 2, 
-        max: 255, 
+        min: 2,
+        max: 255,
         minMessage: 'Le titre doit faire au moins {{ limit }} caractères.',
         maxMessage: 'Le titre ne peut pas dépasser {{ limit }} caractères.'
-    )] //[cite: 13]
+    )]
     private ?string $title = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
@@ -30,23 +30,23 @@ class Movie
 
     #[ORM\Column]
     #[Assert\NotNull(message: 'La durée est obligatoire.')]
-    #[Assert\Positive(message: 'La durée doit être strictement positive.')] //[cite: 13]
+    #[Assert\Positive(message: 'La durée doit être strictement positive.')]
     private ?int $duration = null;
 
     #[ORM\Column(type: Types::DATE_MUTABLE)]
-    #[Assert\NotNull(message: 'La date de sortie est obligatoire.')] //[cite: 13]
+    #[Assert\NotNull(message: 'La date de sortie est obligatoire.')]
     private ?\DateTime $releaseDate = null;
 
     #[ORM\Column(nullable: true)]
     #[Assert\Range(
-        min: 0, 
-        max: 5, 
+        min: 0,
+        max: 5,
         notInRangeMessage: 'La note doit être comprise entre {{ min }} et {{ max }}.'
-    )] //[cite: 13]
+    )]
     private ?float $rating = null;
 
     #[ORM\Column(length: 255, nullable: true)]
-    #[Assert\Url(message: "L'URL de l'affiche n'est pas valide.")] //[cite: 13]
+    #[Assert\Url(message: "L'URL de l'affiche n'est pas valide.")]
     private ?string $poster = null;
 
     #[ORM\Column(length: 255, nullable: true)]
@@ -103,7 +103,7 @@ class Movie
         return $this->releaseDate;
     }
 
-    public function setReleaseDate(\DateTime $releaseDate): static
+    public function setReleaseDate(?\DateTime $releaseDate): static
     {
         $this->releaseDate = $releaseDate;
 
