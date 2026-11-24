@@ -20,6 +20,11 @@
                 <li class="list-group-item"><strong>Note presse :</strong> {{ movie.rating }}/5</li>
             </ul>
         </div>
+        <form method="post" action="{{ path('app_movie_delete', {id: movie.id}) }}" onsubmit="return confirm('Supprimer définitivement ce film ?');" class="d-inline">
+    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ movie.id) }}">
+    <button type="submit" class="btn btn-danger mb-3">Supprimer ce film</button>
+</form>
     </div>
+   
 </div>
 {% endblock %}

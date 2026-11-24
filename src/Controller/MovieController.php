@@ -1,25 +1,90 @@
+<?php
+
+namespace App\Controller;
+
+use App\Entity\Movie;
 use App\Form\MovieType;
+use App\Repository\MovieRepository;
 use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Attribute\Route;
 
-// ... dans ta classe MovieController :
-
-#[Route('/catalogue/{id}/modifier', name: 'app_movie_edit', requirements: ['id' => '\d+'], methods: ['GET', 'POST'])]
-public function edit(Movie $movie, Request $request, EntityManagerInterface $em): Response
+class MovieController extends AbstractController
 {
-    $form = $this->createForm(MovieType::class, $movie);
-    $form->handleRequest($request);
+    #[Route('/catalogue', name: 'app_movie_index')] // 👈 On remplace '/movies' par '/catalogue'
+public function index(MovieRepository $movieRepository): Response
+{
+    $movies = $movieRepository->findAll();
 
-    if ($form->isSubmitted() && $form->isValid()) {
-        $em->flush(); // Pas besoin de persist() car l'entité vient de la BDD[cite: 11, 12]
+    return $this->render('movie/index.html.twig', [
+        'movies' => $movies,
+    ]);
+}
 
-        $this->addFlash('success', 'Les modifications ont bien été enregistrées.');[cite: 13]
+    #[Route('/catalogue/nouveau', name: 'app_movie_new', methods: ['GET', 'POST'])]
+    public function new(Request $request, EntityManagerInterface $em): Response
+    {
+        $movie = new Movie();
+        $form = $this->createForm(MovieType::class, $movie);
 
-        return $this->redirectToRoute('app_movie_show', ['id' => $movie->getId()], Response::HTTP_SEE_OTHER);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $em->persist($movie);
+            $em->flush();
+
+            $this->addFlash('success', 'Le film a bien été créé avec succès !');
+
+            return $this->redirectToRoute('app_movie_index', [], Response::HTTP_SEE_OTHER);
+        }
+
+        return $this->render('movie/new.html.twig', [
+            'form' => $form,
+        ]);
     }
 
-    return $this->render('movie/edit.html.twig', [
-        'form' => $form,
-        'movie' => $movie,
-    ]);
+    #[Route('/catalogue/{id}', name: 'app_movie_show', requirements: ['id' => '\d+'])]
+    public function show(Movie $movie): Response
+    {
+        return $this->render('movie/show.html.twig', [
+            'movie' => $movie,
+        ]);
+    }
+
+    #[Route('/catalogue/{id}/modifier', name: 'app_movie_edit', requirements: ['id' => '\d+'], methods: ['GET', 'POST'])]
+    public function edit(Movie $movie, Request $request, EntityManagerInterface $em): Response
+    {
+        $form = $this->createForm(MovieType::class, $movie);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $em->flush();
+
+            $this->addFlash('success', 'Les modifications ont bien été enregistrées.');
+
+            return $this->redirectToRoute('app_movie_show', ['id' => $movie->getId()], Response::HTTP_SEE_OTHER);
+        }
+
+        return $this->render('movie/edit.html.twig', [
+            'form' => $form,
+            'movie' => $movie,
+        ]);
+    }
+
+    #[Route('/catalogue/{id}/supprimer', name: 'app_movie_delete', requirements: ['id' => '\d+'], methods: ['POST'])]
+    public function delete(Movie $movie, Request $request, EntityManagerInterface $em): Response
+    {
+        $token = $request->getPayload()->getString('_token');
+
+        if ($this->isCsrfTokenValid('delete' . $movie->getId(), $token)) {
+            $em->remove($movie);
+            $em->flush();
+
+            $this->addFlash('warning', 'Le film a bien été supprimé.');
+        }
+
+        return $this->redirectToRoute('app_movie_index', [], Response::HTTP_SEE_OTHER);
+    }
 }
