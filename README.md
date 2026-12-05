@@ -4,7 +4,7 @@ Application de cinémathèque développée avec **Symfony 8**, **Twig 3**, **Doc
 
 ## Installation & Base de données (`--env=dev`)
 
-bash
+```bash
 composer install
 php bin/console doctrine:database:create --if-not-exists
 php bin/console doctrine:migrations:migrate -n
