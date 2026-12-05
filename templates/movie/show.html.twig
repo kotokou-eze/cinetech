@@ -10,7 +10,9 @@
         </a>
     </div>
 
-    <div class="ct-card rounded-4 overflow-hidden">
+    {% set avg = movie.averageRating %}
+
+    <div class="ct-card rounded-4 overflow-hidden mb-5">
         <div class="row g-0">
             <div class="col-12 col-md-4 d-flex align-items-center justify-content-center" style="min-height: 340px; background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);">
                 {% if movie.poster %}
@@ -41,7 +43,7 @@
                         {% if movie.releaseDate %}
                             <span>📅 Sortie : <strong class="text-white">{{ movie.releaseDate|date('d/m/Y') }}</strong></span>
                         {% endif %}
-                        <span>⭐ Note : <strong style="color: #fbbf24;">{{ movie.rating is not null ? movie.rating ~ ' / 5' : 'Non noté' }}</strong></span>
+                        <span>⭐ Note moyenne : <strong style="color: #fbbf24;">{{ avg is not null ? avg|number_format(1, '.', ',') ~ ' / 5' : 'Non noté' }}</strong></span>
                     </div>
 
                     <h2 class="h6 text-uppercase fw-bold mb-2" style="color: #fbbf24; letter-spacing: 0.05em;">Synopsis</h2>
@@ -55,6 +57,55 @@
                         </a>
                     </div>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-12 col-lg-5">
+            <div class="ct-card rounded-4 p-4">
+                <h2 class="h5 fw-bold text-white mb-3">Ajouter un avis</h2>
+                {% if reviewForm is defined %}
+                    {% if app.user %}
+                        {{ form_start(reviewForm) }}
+                            {{ form_widget(reviewForm) }}
+                            <button type="submit" class="btn btn-warning mt-3 px-4 rounded-3 fw-semibold">
+                                Publier l'avis
+                            </button>
+                        {{ form_end(reviewForm) }}
+                    {% else %}
+                        <p class="mb-0" style="color: #94a3b8;">
+                            Connectez-vous pour publier un avis.
+                        </p>
+                    {% endif %}
+                {% else %}
+                    <p class="mb-0" style="color: #94a3b8;">
+                        Le formulaire d'avis sera disponible dès la mise à jour du contrôleur.
+                    </p>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="col-12 col-lg-7">
+            <div class="ct-card rounded-4 p-4">
+                <h2 class="h5 fw-bold text-white mb-3">Avis ({{ movie.reviews|length }})</h2>
+                {% if movie.reviews is empty %}
+                    <p class="mb-0" style="color: #94a3b8;">Aucun avis pour ce film pour le moment.</p>
+                {% else %}
+                    <div class="d-flex flex-column gap-3">
+                        {% for review in movie.reviews %}
+                            <div class="p-3 rounded-3" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);">
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <strong class="text-white">{{ review.user ? review.user.email : 'Utilisateur' }}</strong>
+                                    <span style="color: #fbbf24; font-weight: 600;">{{ review.rating }} / 5</span>
+                                </div>
+                                {% if review.comment %}
+                                    <p class="mb-0" style="color: #cbd5e1;">{{ review.comment }}</p>
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
             </div>
         </div>
     </div>
