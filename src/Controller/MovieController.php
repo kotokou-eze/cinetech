@@ -10,20 +10,22 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 class MovieController extends AbstractController
 {
-    #[Route('/catalogue', name: 'app_movie_index')] // 👈 On remplace '/movies' par '/catalogue'
-public function index(MovieRepository $movieRepository): Response
-{
-    $movies = $movieRepository->findAll();
+    #[Route('/catalogue', name: 'app_movie_index')]
+    public function index(MovieRepository $movieRepository): Response
+    {
+        $movies = $movieRepository->findAll();
 
-    return $this->render('movie/index.html.twig', [
-        'movies' => $movies,
-    ]);
-}
+        return $this->render('movie/index.html.twig', [
+            'movies' => $movies,
+        ]);
+    }
 
     #[Route('/catalogue/nouveau', name: 'app_movie_new', methods: ['GET', 'POST'])]
+    #[IsGranted('ROLE_ADMIN')]
     public function new(Request $request, EntityManagerInterface $em): Response
     {
         $movie = new Movie();
@@ -54,6 +56,7 @@ public function index(MovieRepository $movieRepository): Response
     }
 
     #[Route('/catalogue/{id}/modifier', name: 'app_movie_edit', requirements: ['id' => '\d+'], methods: ['GET', 'POST'])]
+    #[IsGranted('ROLE_ADMIN')]
     public function edit(Movie $movie, Request $request, EntityManagerInterface $em): Response
     {
         $form = $this->createForm(MovieType::class, $movie);
@@ -74,6 +77,7 @@ public function index(MovieRepository $movieRepository): Response
     }
 
     #[Route('/catalogue/{id}/supprimer', name: 'app_movie_delete', requirements: ['id' => '\d+'], methods: ['POST'])]
+    #[IsGranted('ROLE_ADMIN')]
     public function delete(Movie $movie, Request $request, EntityManagerInterface $em): Response
     {
         $token = $request->getPayload()->getString('_token');
