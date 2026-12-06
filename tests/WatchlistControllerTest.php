@@ -4,11 +4,17 @@ declare(strict_types=1);
 
 namespace App\Tests;
 
+use App\Kernel;
 use App\Repository\UserRepository;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 final class WatchlistControllerTest extends WebTestCase
 {
+    protected static function getKernelClass(): string
+    {
+        return Kernel::class;
+    }
+
     public function testWatchlistRequiresAuthentication(): void
     {
         $client = static::createClient();
