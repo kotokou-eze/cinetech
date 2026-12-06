@@ -26,6 +26,13 @@
                         Ajouter un film
                     </a>
                 </li>
+                {% if app.user %}
+                    <li class="nav-item">
+                        <a class="nav-link px-3 rounded-2 {{ app.current_route starts with 'app_watchlist' ? 'active fw-semibold text-warning' : '' }}" href="{{ path('app_watchlist_index') }}">
+                            Ma Watchlist
+                        </a>
+                    </li>
+                {% endif %}
             </ul>
 
             <ul class="navbar-nav ms-auto align-items-lg-center gap-2">
