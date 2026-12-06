@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Rapport Legacy — CinéTech{% endblock %}
+
+{% block body %}
+<div class="container py-4">
+    <h1>Rapport Billetterie Legacy</h1>
+
+    <ul>
+        <li>Badge sans tag : <strong>{{ badge_standard }}</strong></li>
+        <li>Badge avec tag : <strong>{{ badge_vip }}</strong></li>
+        <li>Moyenne [5, null, 4] : <strong>{{ average_sample }}</strong></li>
+        <li>Moyenne vide [] : <strong>{{ average_empty }}</strong></li>
+        <li>Tarif senior (65 ans, base 12€) : <strong>{{ price_senior }} €</strong></li>
+        <li>Tarif jeune abonné (16 ans + abonné, base 12€) : <strong>{{ price_young_sub }} €</strong></li>
+    </ul>
+</div>
+{% endblock %}
