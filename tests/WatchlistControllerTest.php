@@ -20,7 +20,7 @@ final class WatchlistControllerTest extends WebTestCase
         $client = static::createClient();
         $client->request('GET', '/watchlist');
 
-        $this->assertResponseRedirects('/connexion');
+        $this->assertResponseRedirects('/login');
     }
 
     public function testAuthenticatedUserCanAccessWatchlist(): void
