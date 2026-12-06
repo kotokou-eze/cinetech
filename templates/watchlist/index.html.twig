@@ -1,0 +1,43 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Ma Watchlist — CinéTech{% endblock %}
+
+{% block body %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1>Ma Watchlist</h1>
+        <a href="{{ path('app_watchlist_new') }}" class="btn btn-primary">+ Ajouter à la watchlist</a>
+    </div>
+
+    {% if items is empty %}
+        <p>Aucun film dans votre watchlist pour le moment.</p>
+    {% else %}
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Film</th>
+                    <th>Priorité</th>
+                    <th>Note</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in items %}
+                    <tr>
+                        <td>{{ item.movie ? item.movie.title : '' }}</td>
+                        <td>{{ item.priority }}/5 {% if item.isHighPriority() %}(Prioritaire){% endif %}</td>
+                        <td>{{ item.note }}</td>
+                        <td>
+                            <a href="{{ path('app_watchlist_edit', {id: item.id}) }}">Modifier</a>
+                            <form method="post" action="{{ path('app_watchlist_delete', {id: item.id}) }}" style="display:inline">
+                                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ item.id) }}">
+                                <button type="submit">Supprimer</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+</div>
+{% endblock %}

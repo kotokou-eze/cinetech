@@ -17,7 +17,7 @@ class MovieController extends AbstractController
     #[Route('/catalogue', name: 'app_movie_index')]
     public function index(MovieRepository $movieRepository): Response
     {
-        $movies = $movieRepository->findAll();
+        $movies = $movieRepository->findAllForCatalog();
 
         return $this->render('movie/index.html.twig', [
             'movies' => $movies,

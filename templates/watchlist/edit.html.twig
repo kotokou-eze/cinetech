@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier la watchlist — CinéTech{% endblock %}
+
+{% block body %}
+<div class="container py-4">
+    <h1>Modifier l'élément de watchlist</h1>
+    {{ form_start(form) }}
+        {{ form_widget(form) }}
+        <button type="submit" class="btn btn-primary mt-2">Mettre à jour</button>
+    {{ form_end(form) }}
+</div>
+{% endblock %}
